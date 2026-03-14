@@ -6,7 +6,7 @@ CREATE DATABASE logistica_transportes;
 
 USE logistica_transportes;
 
-CREATE TABLE tbl_Cliente (
+CREATE TABLE Cliente (
     id_cliente INT AUTO_INCREMENT PRIMARY KEY,
     nome_razao_social VARCHAR(150) NOT NULL,
     cnpj_cpf VARCHAR(20) NOT NULL UNIQUE,
@@ -14,21 +14,21 @@ CREATE TABLE tbl_Cliente (
     endereco VARCHAR(200)
 );
 
-CREATE TABLE tbl_Transportadora (
+CREATE TABLE Transportadora (
     id_transportadora INT AUTO_INCREMENT PRIMARY KEY,
     nome_fantasia VARCHAR(150) NOT NULL,
     cnpj VARCHAR(20) NOT NULL UNIQUE,
     cidade_sede VARCHAR(100)
 );
 
-CREATE TABLE tbl_Veiculo (
+CREATE TABLE Veiculo (
     id_veiculo INT AUTO_INCREMENT PRIMARY KEY,
     placa VARCHAR(10) NOT NULL UNIQUE,
     modelo VARCHAR(100),
     capacidade_kg INT
 );
 
-CREATE TABLE tbl_Motorista (
+CREATE TABLE Motorista (
     id_motorista INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(150) NOT NULL,
     cpf VARCHAR(20) NOT NULL UNIQUE,
@@ -39,7 +39,7 @@ CREATE TABLE tbl_Motorista (
         REFERENCES Transportadora(id_transportadora)
 );
 
-CREATE TABLE tbl_Pedido (
+CREATE TABLE Pedido (
     id_pedido INT AUTO_INCREMENT PRIMARY KEY,
     data_emissao DATE NOT NULL,
     valor_total DECIMAL(10,2) NOT NULL,
@@ -55,7 +55,7 @@ CREATE TABLE tbl_Pedido (
         REFERENCES Veiculo(id_veiculo)
 );
 
-CREATE TABLE tbl_Motorista_Veiculo (
+CREATE TABLE Motorista_Veiculo (
     id_motorista_veiculo INT AUTO_INCREMENT PRIMARY KEY,
     data_inicio DATE NOT NULL,
     data_fim DATE,
@@ -115,7 +115,7 @@ INSERT INTO Pedido (data_emissao, valor_total, status_entrega, cliente_id_client
         ('2026-03-03', 1800.75, 'Entregue', 3, 3, 3),
         ('2026-03-04', 3200.00, 'Em transporte', 4, 4, 4),
         ('2026-03-05', 2750.20, 'Aguardando coleta', 5, 5, 5),
-        ('2026-03-06', 4100.90, 'Entregue', 6, 6, 6);
+        ('2026-03-06', 4100.90, 'Entregue', 6, 6, 6),
         ('2026-03-07', 1200.00, 'Em transporte', 1, 2, 3),
         ('2026-03-08', 980.50, 'Aguardando coleta', 2, 3, 4),
         ('2026-03-09', 2450.00, 'Entregue', 3, 4, 5),
